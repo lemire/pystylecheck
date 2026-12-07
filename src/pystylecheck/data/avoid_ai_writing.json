@@ -1,11 +1,11 @@
 {
  "source": {
   "repository": "https://github.com/conorbronsdon/avoid-ai-writing",
-  "version": "3.39.0",
-  "commit": "47758aafdd9a9283bbbcd6cabbdf59fcc23d9581",
-  "date": "2026-11-17",
+  "version": "3.41.0",
+  "commit": "8a588e8bbe310d9efa57002c861068df9924babf",
+  "date": "2026-12-07",
   "license": "MIT",
-  "patterns_sha256": "8dc70698cfd232c1188e9990f6396d7a6d14b444c7e71ad717b9fb162c080a2c"
+  "patterns_sha256": "5442883d60c2cde9927b5d7c9037b03beb0ab497d94f0a792225e59d390ef036"
  },
  "schema_version": "0.1.0",
  "technical_exempt": [
@@ -132,7 +132,7 @@
     },
     {
      "word": "actionable",
-     "replace": "practical, useful, concrete"
+     "replace": "concrete, specific, useful"
     },
     {
      "word": "impactful",
@@ -503,6 +503,22 @@
     {
      "word": "paradigm-shifting",
      "replace": "changes the basic model, changes how [X] is understood"
+    },
+    {
+     "word": "dependable",
+     "replace": "reliable, consistent (or name the record)"
+    },
+    {
+     "word": "clearer",
+     "replace": "easier to read, easier to follow (or say what changed)"
+    },
+    {
+     "word": "practical",
+     "replace": "workable, usable (or name what makes it work)"
+    },
+    {
+     "word": "steady",
+     "replace": "constant, even, regular (or give the rate)"
     }
    ],
    "patterns": [
@@ -1327,18 +1343,58 @@
    "severity": "warning",
    "patterns": [
     {
-     "source": "(?:\\b(?:is|are|was|were)(?:n['\\u2019]t|\\s+not)|\\b(?:it|this|that|they|he|she|we|you)['\\u2019](?:s|re)\\s+not)\\s+(?:just|merely|simply)\\s+[^,;:.!?\\n\\u2014\\u2013]{1,80}?(?:\\s*[,;:]|\\s*[\\u2014\\u2013]|\\s+--)\\s*(?:it|this|that|they)(?:['\\u2019](?:s|re)|\\s+(?:is|are|was|were))\\b",
+     "source": "(?:\\b(?:is|are|was|were)(?:n['\\u2019]t|\\s+not)|\\b(?:it|this|that|they|he|she|we|you)['\\u2019](?:s|re)\\s+not)\\s+(?:just|merely|simply)\\s+(?=\\S)[^,;:.!?\\n\\u2014\\u2013]{1,80}?(?:\\s*[,;:]|\\s*[\\u2014\\u2013]|\\s+--)\\s*(?:it|this|that|they)(?:['\\u2019](?:s|re)|\\s+(?:is|are|was|were))\\b",
      "flags": "gi"
     },
     {
-     "source": "(?:\\b(?:is|are|was|were)(?:n['\\u2019]t|\\s+not)|\\b(?:it|this|that|they|he|she|we|you)['\\u2019](?:s|re)\\s+not)\\s+(?!(?:just|merely|simply)\\b)[^,;:.!?\\n\\u2014\\u2013]{1,80}?(?:\\s*[,;:]|\\s*[\\u2014\\u2013]|\\s+--)\\s*(?:it|this|that|they)(?:['\\u2019](?:s|re)|\\s+(?:is|are|was|were))\\b",
+     "source": "\\brather\\s+than\\s+(?:merely|simply|just)\\b",
+     "flags": "gi",
+     "gate": "Reported only when another negative-parallelism frame starts within two sentences in the same paragraph, or when the text holds two or more minimizers."
+    },
+    {
+     "source": "(?:\\b(?:is|are|was|were)(?:n['\\u2019]t|\\s+not)|\\b(?:it|this|that|they|he|she|we|you)['\\u2019](?:s|re)\\s+not)\\s+simply\\b(?![\\s-]+(?:connected|typed|supported|transitive|transitively|ordered|closed|normal|solvable|laced|reducible|graded|periodic|generated|convergent)\\b)(?=[^,;:.!?\\u2014\\u2013]{0,160}?\\w)(?!(?:[^.!?;:\\r\\n]|\\.(?=[a-z0-9])|(?<=\\b(?:u\\.s\\.c|u\\.s|u\\.k|e\\.g|i\\.e|etc|vs|v|sec|secs|art|no|nos|cf|inc|ltd|co|corp|mr|mrs|ms|dr|prof|st|ch|para|fig|al|approx|dept|ed|eds|vol|pp|p))\\.|(?<=\\d):(?=\\d)|(?:\\r\\n|\\r|\\n)(?![ \\t]*(?:\\r\\n|\\r|\\n))){0,160}(?:\\b(?:but|nor|though|yet)\\b|;|[,\\u2014\\u2013]\\s*rather\\b(?!\\s+than\\b)))",
+     "flags": "gi",
+     "gate": "Reported only when another negative-parallelism frame starts within two sentences in the same paragraph, or when the text holds two or more minimizers."
+    },
+    {
+     "source": "(?:\\b(?:is|are|was|were)(?:n['\\u2019]t|\\s+not)|\\b(?:it|this|that|they|he|she|we|you)['\\u2019](?:s|re)\\s+not)\\s+(?!(?:just|merely|simply)\\s+[^\\s,;:.!?\\u2014\\u2013])(?=\\S)[^,;:.!?\\n\\u2014\\u2013]{1,80}?(?:\\s*[,;:]|\\s*[\\u2014\\u2013]|\\s+--)\\s*(?:it|this|that|they)(?:['\\u2019](?:s|re)|\\s+(?:is|are|was|were))\\b",
      "flags": "gi",
      "gate": "Reported only when another negative-parallelism frame starts within two sentences in the same paragraph."
     },
     {
-     "source": "(?:\\b(?:is|are|was|were)(?:n['\\u2019]t|\\s+not)|\\b(?:it|this|that|they|he|she|we|you)['\\u2019](?:s|re)\\s+not)\\s+(?:just|merely|simply)\\s+[^,;:.!?\\n\\u2014\\u2013]{1,80}?[.!]\\s+(?:it|this|that|they)(?:['\\u2019](?:s|re)|\\s+(?:is|are|was|were))\\b",
+     "source": "(?:\\b(?:is|are|was|were)(?:n['\\u2019]t|\\s+not)|\\b(?:it|this|that|they|he|she|we|you)['\\u2019](?:s|re)\\s+not)\\s+(?:just|merely|simply)\\s+(?=\\S)[^,;:.!?\\n\\u2014\\u2013]{1,80}?[.!]\\s+(?:it|this|that|they)(?:['\\u2019](?:s|re)|\\s+(?:is|are|was|were))\\b",
      "flags": "gi",
      "gate": "Reported only when another negative-parallelism frame starts within two sentences in the same paragraph."
+    }
+   ]
+  },
+  "tradeoff-free-promise": {
+   "label": "Tradeoff-free promise",
+   "severity": "info",
+   "patterns": [
+    {
+     "source": "\\bwithout\\s+(?:sacrificing|compromising)\\s+(?:on\\s+)?(?:(?:the|its|your|their|our|any)\\s+)?(?:quality|performance|security|flexibility|speed|control|accuracy|reliability)(?![\\w'\\u2019-])(?!(?:[ \\t]+|[ \\t]*(?:\\r\\n|\\r|\\n)[ \\t]*)(?!(?:and|or|nor|of|for|in|on|at|as|to|by|from|with|while|when|whether|even|across|under|over|during|through|so|because|since)\\b)[a-z])",
+     "flags": "gi"
+    }
+   ]
+  },
+  "trailing-significance-participle": {
+   "label": "Trailing significance participle",
+   "severity": "info",
+   "patterns": [
+    {
+     "source": ",(?:[ \\t]+|[ \\t]*(?:\\r\\n|\\r|\\n)[ \\t]*)(?:highlighting|underscoring|underlining|emphasi[sz]ing|reflecting|showcasing|symboli[sz]ing|signall?ing|showing|demonstrating|illustrating|providing(?:[ \\t]+|[ \\t]*(?:\\r\\n|\\r|\\n)[ \\t]*)evidence(?:[ \\t]+|[ \\t]*(?:\\r\\n|\\r|\\n)[ \\t]*)of)(?:[ \\t]+|[ \\t]*(?:\\r\\n|\\r|\\n)[ \\t]*)(?!(?:on|upon|about|that|how|whether|what|why|when|where|no|little|any|not)\\b)(?:[^\\s,;:.!?()\\u2014\\u2013]+(?:[ \\t]+|[ \\t]*(?:\\r\\n|\\r|\\n)[ \\t]*)){0,5}?(?:commitment|importance|significance|influence|legacy|role|appeal|dedication)(?![\\w'\\u2019-])(?!(?:[ \\t]+|[ \\t]*(?:\\r\\n|\\r|\\n)[ \\t]*)(?!(?:and|or|nor|of|for|in|on|at|as|to|by|from|with|while|when|whether|even|across|under|over|during|through|so|because|since)\\b)[a-z])",
+     "flags": "gi"
+    }
+   ]
+  },
+  "less-more-reframe": {
+   "label": "\"Less like X, more like Y\" reframe",
+   "severity": "info",
+   "patterns": [
+    {
+     "source": "\\bless\\s{1,3}(?:like\\s{1,3}[^,.;:!?\\n]{1,40}?,?\\s{1,3}(?:and|but)\\s{1,3}more\\s{1,3}like|about\\s{1,3}[^,.;:!?\\n]{1,40}?,?\\s{1,3}(?:and|but)\\s{1,3}more\\s{1,3}about|as\\s{1,3}[^,.;:!?\\n]{1,40}?,?\\s{1,3}(?:and|but)\\s{1,3}more\\s{1,3}as)\\b",
+     "flags": "gi"
     }
    ]
   },
